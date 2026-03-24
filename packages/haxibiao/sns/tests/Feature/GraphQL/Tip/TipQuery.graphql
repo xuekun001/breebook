@@ -1,0 +1,13 @@
+query tipQuery($tipable_id:Int!,$tipable_type:String!,$count:Int!) {
+  tips(tipable_id:$tipable_id,tipable_type:$tipable_type,count:$count){
+    paginatorInfo{
+      currentPage
+      hasMorePages
+    }
+    data {
+      id
+      gold
+      amount
+    }
+  }
+}

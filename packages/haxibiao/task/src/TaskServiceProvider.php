@@ -1,0 +1,78 @@
+<?php
+
+namespace Haxibiao\Task;
+
+use Illuminate\Support\ServiceProvider;
+
+class TaskServiceProvider extends ServiceProvider
+{
+    /**
+     * Register services.
+     *
+     * @return void
+     */
+    public function register()
+    {
+        $this->commands([
+            Console\InstallCommand::class,
+            Console\PublishCommand::class,
+        ]);
+        $this->bindPathsInContainer();
+    }
+
+    /**
+     * Bootstrap services.
+     *
+     * @return void
+     */
+    public function boot()
+    {
+        // $this->publishes([
+        //     __DIR__ . '/Console/stubs/TaskServiceProvider.stub' => app_path('Providers/TaskServiceProvider.php'),
+        // ], 'task-provider');
+
+        if ($this->app->runningInConsole()) {
+
+            $this->publishes([
+                __DIR__ . '/../config/task.php' => config_path('task.php'),
+            ], 'task-config');
+
+            $this->publishes([
+                __DIR__ . '/../graphql' => base_path('graphql/task'),
+            ], 'task-graphql');
+
+            //注册 taks migrations paths
+            $this->loadMigrationsFrom($this->app->make('task.path.migrations'));
+        }
+    }
+
+    /**
+     * Bind paths in container.
+     *
+     * @return void
+     */
+    protected function bindPathsInContainer()
+    {
+        foreach ([
+            'task.path'            => $root = dirname(__DIR__),
+            'task.path.config'     => $root . '/config',
+            'task.path.graphql'    => $root . '/graphql',
+            'task.path.database'   => $database = $root . '/database',
+            'task.path.migrations' => $database . '/migrations',
+            'task.path.seeds'      => $database . '/seeds',
+        ] as $abstract => $instance) {
+            $this->app->instance($abstract, $instance);
+        }
+    }
+
+    /**
+     * Get the services provided by the provider.
+     *
+     * @return array
+     */
+    public function provides()
+    {
+        //FIXME: 这个可以不provide,都在 setup和tests才需要 seeders factories
+        return [DZTasksSeeder::class];
+    }
+}

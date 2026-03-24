@@ -1,0 +1,7 @@
+# 关注用户、收藏合集
+mutation toggleFollowMutation($id: Int!, $type: FollowedEnumType!) {
+    toggleFollow(id: $id, type: $type) {
+        id
+        isFollowed
+    }
+}

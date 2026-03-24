@@ -1,0 +1,74 @@
+#import "../content/post/postFragment.graphql"
+#import "../content/collection/collectionFragment.graphql"
+#电影详情
+query movieQuery($movie_id: Int, $movie_key: String) {
+    movie(movie_id: $movie_id, movie_key: $movie_key) {
+        id
+        movie_key
+        user {
+            id
+            name
+            avatar
+            followed_status
+        }
+        state
+        name
+        introduction
+        cover
+        producer
+        year
+        type
+        style
+        region
+        actors
+        count_series
+        country
+        lang
+        hits
+        score
+        created_at
+        favorited
+        last_watch_series
+        last_watch_progress
+        count_comments
+        count_favorites
+        series {
+            name
+            url
+        }
+        play_lines {
+            name
+            data
+            url
+        }
+        posts {
+            id
+            description
+            cover
+            created_at
+            status
+            count_visits
+            count_likes
+            count_comments
+            user {
+                id
+                name
+                avatar
+                followed_status
+                gender
+                age
+                introduction
+            }
+            video {
+                id
+                url
+                cover
+                dynamic_cover
+                duration
+                width
+                height
+                isHd
+            }
+        }
+    }
+}

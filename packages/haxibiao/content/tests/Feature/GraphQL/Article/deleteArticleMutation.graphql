@@ -1,0 +1,6 @@
+# 删除
+mutation deleteArticleMutation($id: Int!) {
+    deleteArticle(id: $id) {
+        id
+    }
+}

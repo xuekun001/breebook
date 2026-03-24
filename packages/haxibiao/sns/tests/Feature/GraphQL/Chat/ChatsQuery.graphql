@@ -1,0 +1,32 @@
+query chatsQuery($user_id: Int!, $page: Int) {
+    chats(user_id: $user_id, page: $page) {
+        paginatorInfo {
+            currentPage
+            hasMorePages
+        }
+        data {
+            id
+            subject
+            icon
+            unreads
+            time_ago
+            updated_at
+            lastMessage {
+                id
+                message
+            }
+            users {
+                id
+                name
+                avatar
+            }
+            withUser {
+                id
+                name
+                avatar
+                gender
+                age
+            }
+        }
+    }
+}

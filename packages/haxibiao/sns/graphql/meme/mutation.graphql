@@ -1,0 +1,19 @@
+extend type Mutation {
+  createMeme(
+    """
+    标题
+    """
+    title: String
+    """
+    类型
+    """
+    type: String
+    """
+    图片base64或URL
+    """
+    images: String
+  ): Meme @field(resolver: "App\\Meme@resolveCreateMeme")
+
+  deleteMeme(id: Int!): Meme @delete
+  deleteMemes(ids: [Int]!): Boolean @field(resolver: "App\\Meme@resolveDeleteMemes")
+}

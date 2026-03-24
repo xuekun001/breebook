@@ -1,0 +1,39 @@
+type MovieRoom {
+  id: Int
+  """
+  放映室名称
+  """
+  name: String
+  """
+  放映室封面
+  """
+  icon: String
+  """
+  播放电影
+  """
+  movie: Movie
+  """
+  房主
+  """
+  user: User
+  """
+  群聊
+  """
+  chat: Chat
+  """
+  成员
+  """
+  users: [User!] @paginate(builder: "App\\MovieRoom@resolveMovieRoomUsers", defaultCount: 10)
+  """
+  观看进度
+  """
+  progress: Int
+  """
+  剧集索引
+  """
+  series_index: Int
+}
+
+extend type Query {
+  movieRoom(id: Int, user_id: Int): MovieRoom @field(resolver: "App\\MovieRoom@resolveMovieRoom")
+}

@@ -1,0 +1,20 @@
+type MovieHistory {
+    id: Int
+    """
+    观看进度
+    """
+    progress: Int
+    """
+    最后观看时间
+    """
+    last_watch_time: DateTime
+    """
+    剧集索引
+    """
+    series_index: Int @rename(attribute: "series_id")
+    movie: Movie
+}
+
+extend type Query @guard {
+    showMovieHistory: [MovieHistory] @paginate(defaultCount: 10, builder: "App\\MovieHistory@resolveShowMovieHistory")
+}

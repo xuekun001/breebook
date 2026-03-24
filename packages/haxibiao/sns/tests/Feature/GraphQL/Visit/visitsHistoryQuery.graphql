@@ -1,0 +1,15 @@
+#type POST COLLECTION
+query visitsHistoryQuery($user_id: Int!, $visitType: VisitType) {
+  visits(user_id: $user_id, visitType: $visitType) {
+    paginatorInfo {
+      currentPage
+      hasMorePages
+    }
+    data {
+      id
+      time_ago
+      duration
+      type
+    }
+  }
+}

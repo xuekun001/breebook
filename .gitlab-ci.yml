@@ -1,0 +1,26 @@
+go_production:
+  stage: deploy
+  script:
+    - whoami
+    - hostname
+    - StrictHostKeyChecking=no
+
+    # boylove
+    - ssh root@us003 -p5522 "cd /var/www/boylove && git pull"
+    - ssh root@us003 -p5522 "cd /var/ops/breedock && docker-compose exec -T workspace bash -c 'cd /var/www/boylove && bash ops/install.sh'"
+    - ssh root@us003 -p5522 "cd /var/ops/breedock && docker-compose exec -T workspace bash -c 'cd /var/www/boylove && bash ops/env_bl.sh'"
+    - ssh root@us003 -p5522 "cd /var/ops/breedock && docker-compose exec -T workspace bash -c 'cd /var/www/boylove && bash ops/data.sh'"
+    - ssh root@us003 -p5522 "cd /var/ops/breedock && docker-compose restart php-fpm"
+
+    # fuhouse
+    - ssh root@us004 -p5522 "cd /var/www/boylove && git pull"
+    - ssh root@us004 -p5522 "cd /var/ops/breedock && docker-compose exec -T workspace bash -c 'cd /var/www/boylove && bash ops/install.sh'"
+    - ssh root@us004 -p5522 "cd /var/ops/breedock && docker-compose exec -T workspace bash -c 'cd /var/www/boylove && bash ops/env.sh'"
+    - ssh root@us004 -p5522 "cd /var/ops/breedock && docker-compose exec -T workspace bash -c 'cd /var/www/boylove && bash ops/data.sh'"
+    - ssh root@us004 -p5522 "cd /var/ops/breedock && docker-compose restart php-fpm"
+
+    # 清理cdn
+    - ssh root@us004 -p5522 "cd /var/ops/breedock && docker-compose exec -T workspace bash -c 'cd /var/www/boylove && bash ops/cdn.sh'"
+
+  only:
+    - main

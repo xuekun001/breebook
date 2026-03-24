@@ -1,0 +1,27 @@
+/node_modules
+/public/hot
+/public/build/assets
+/public/storage
+/storage/*.key
+/vendor
+.env
+.env.backup
+.phpunit.result.cache
+Homestead.json
+Homestead.yaml
+auth.json
+npm-debug.log
+yarn-error.log
+/.idea
+/.vscode
+.DS_Store
+
+# 编译产物与 source maps
+*.map
+/public/vendor/nova/
+
+# packages 内的编译产物与 lock 文件
+packages/haxibiao/*/public/js/
+packages/haxibiao/*/public/css/
+packages/haxibiao/*/package-lock.json
+packages/haxibiao/*/yarn.lock

@@ -1,0 +1,39 @@
+// Fonts
+// @import url('https://fonts.googleapis.com/css?family=Nunito');
+
+//element-plus
+@import url('//cdn.jsdelivr.net/npm/element-plus/dist/index.css');
+
+// Variables
+@import 'variables';
+
+// Bootstrap
+@import '~bootstrap/scss/bootstrap';
+
+
+// Normalize
+@import "normalize";
+
+// Mixins
+@import "mixins";
+
+// Bootstrap
+@import "slimBootstrap";
+
+// Components
+@import "components";
+
+// Layouts
+@import "layouts";
+
+
+// 基本页面
+@import "pages/download";
+@import "pages/category";
+@import "pages/task";
+@import "pages/collection";
+@import "pages/detail";
+@import "pages/favorites";
+@import "pages/home";
+@import "pages/search";
+@import "pages/show";

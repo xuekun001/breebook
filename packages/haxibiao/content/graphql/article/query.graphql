@@ -1,0 +1,159 @@
+type Article {
+    id: Int
+    type: String
+    title: String @rename(attribute: "subject")
+    subject: String
+    description: String @rename(attribute: "subjectDescription")
+    subjectDescription: String
+    body: String
+    video_url: String
+    time_ago: String!
+    liked: Boolean
+    liked_id: Int @rename(attribute: "likable_id")
+    favorited: Boolean
+    favorited_id: Int
+    cover: String
+    submit: Int
+    status: Int
+    hits: Int!
+    count_words: Int
+    count_likes: Int
+    count_replies: Int
+    count_comments: Int
+    count_tips: Int!
+    pivot_time_ago: String
+    pivot_status: String
+    pivot_category: Category
+    user: User!
+    video: Video
+    images: [Image!]
+    artilceImages: [Image!]
+    category: Category
+    categories: [Category!]
+    tips: [Tip!]
+    comments: [Comment]!
+    created_at: DateTime!
+    updated_at: DateTime!
+    isAdPosition: Boolean
+    answered_status: Int
+    question_reward: Int
+    issue: Issue
+    remark: String
+    """
+    主合集
+    """
+    collection: Collection
+    """
+    关联合集
+    """
+    collections: [Collection]
+
+    json:JsonType
+    """
+    举办时间(废弃，请使用expires_at)
+    """
+    time:String
+    """
+    报名截止时间（开始时间）
+    """
+    expires_at: DateTime
+    """
+    地址
+    """
+    address:String
+    """
+    是否报名
+    """
+    joined:Boolean
+    """
+    报名人数
+    """
+    count_participants:Int
+    """
+    参与者
+    """
+    participants:[User] @paginate(defaultCount: 10, builder: "App\\Article@resolveParticipants")
+    """
+    报名是否结束
+    """
+    registration_has_closed: Boolean
+    """
+    展示价格
+    """
+    price:Float
+    """
+    原价
+    """
+    original_price:Float
+    status_of_join_league:String
+    """
+    联盟约单
+    """
+    meetups(first: Int = 6, page: Int = 1): ArticlePaginator @field(resolver: "App\\Article@resolveLinkLeagueOfMeetup")
+}
+
+extend type Query @guard {
+    followedArticles(user_id: Int!): [Article!]
+        @paginate(defaultCount: 10, builder: "App\\Article@resolveFollowedArticles")
+
+    pendingArticles(category_id: Int): [Article!] @field(resolver: "App\\Article@resolvePendingArticles")
+
+    trashArticles: [Article!] @paginate(defaultCount: 10, builder: "App\\Article@resolveTrashArticles")
+}
+
+extend type Query {
+    """
+    获取推荐视频(废弃)
+    该接口已废弃，请使用recommendPosts
+    """
+    recommendVideos(count: Int = 5, page: Int = 1): ArticlePaginator
+        @field(resolver: "App\\Post@patchResolveRecommendPosts")
+
+    """
+    获取推荐视频(废弃)
+    该接口已废弃，请使用recommendPosts
+    """
+    RecommendVideos(count: Int = 5, page: Int = 1): ArticlePaginator
+        @field(resolver: "App\\Post@patchResolveRecommendPosts")
+    """
+    搜索文章/博客
+    """
+    searchArticles(keywords: String!, order: ResultsOrder): [Article!]
+        @paginate(defaultCount: 10, builder: "App\\Article@resolveSearchArticles")
+
+    """
+    文章详情
+    """
+    article(id: Int! @eq): Article @find(model: "App\\Article")
+
+    """
+    获取推荐文章
+    """
+    recommendArticles: [Article!] @paginate(defaultCount: 10, builder: "App\\Article@resolveRecommendArticles")
+
+    """
+    分享动态(废弃)
+    该接口已废弃，请使用shareNewPost
+    """
+    sharePost(id: Int!): String
+        @field(resolver: "App\\Article@getShareLink")
+
+    articles(
+        user_id: Int
+        category_id: Int
+    ): [Article!]
+        @paginate(defaultCount: 10, builder: "App\\Article@resolveArticle")
+}
+
+enum ArticleStatus {
+    public @enum(value: 1)
+    draft @enum(value: 0)
+    all @enum(value: 10)
+}
+
+enum ArticleSubmitStatus {
+    REFUSED_SUBMIT @enum(value: -1)
+    REVIEW_SUBMIT @enum(value: 0)
+    SUBMITTED_SUBMIT @enum(value: 1)
+    ALL @enum(value: 10)
+}

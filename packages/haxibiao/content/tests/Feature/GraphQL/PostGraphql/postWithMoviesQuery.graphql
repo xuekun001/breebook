@@ -1,0 +1,85 @@
+#推荐-影视短视频动态(快速版)
+query postWithMoviesQuery {
+    postWithMovies {
+        id
+        description
+        status
+        liked
+        count_visits
+        count_likes
+        count_comments
+        review_id
+        review_day
+        is_ad
+        created_at
+        current_episode
+        user {
+            id
+            name
+            avatar
+        }
+        tag_names
+        video {
+            id
+            url
+            cover
+            dynamic_cover
+            duration
+            width
+            height
+            isHd
+            json
+        }
+        movie {
+            id
+            name
+            introduction
+            cover
+        }
+        meetup {
+            id
+            title
+            description
+            expires_at
+            address
+            images {
+                id
+                url
+            }
+            user {
+                id
+                name
+                avatar
+                phone
+                wallet {
+                    id
+                    platforms {
+                        wechat
+                    }
+                }
+            }
+        }
+        collection {
+            id
+            logo
+            name
+            description
+            count_articles
+            count_follows
+            count_posts
+            count_views
+            updated_to_episode
+            user {
+                id
+                name
+                avatar
+            }
+            movie {
+                id
+                name
+                introduction
+                cover
+            }
+        }
+    }
+}

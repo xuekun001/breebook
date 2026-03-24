@@ -1,0 +1,39 @@
+{
+    "name": "haxibiao/question",
+    "description": "哈希表答题系统",
+    "type": "project",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "zzm",
+            "email": "zhangzhiming@haxifang.com"
+        }
+    ],
+    "require": {},
+    "minimum-stability": "dev",
+    "autoload": {
+        "psr-4": {
+            "Haxibiao\\Question\\": "src/",
+            "App\\": "src"
+        },
+        "classmap": [
+            "database/seeders/"
+        ]
+    },
+    "autoload-dev": {
+        "classmap": [
+            "database/factories/",
+            "tests/"
+        ]
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Haxibiao\\Question\\QuestionServiceProvider"
+            ],
+            "aliases": {
+                "Question": "Haxibiao\\Question\\Question"
+            }
+        }
+    }
+}

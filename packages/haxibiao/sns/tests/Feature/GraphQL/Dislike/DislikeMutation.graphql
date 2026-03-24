@@ -1,0 +1,6 @@
+#屏蔽用户
+mutation DislikeMutation($id: Int!) {
+    dislike(id: $id, type: users) {
+        id
+    }
+}

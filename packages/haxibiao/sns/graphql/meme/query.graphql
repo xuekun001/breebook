@@ -1,0 +1,16 @@
+type Meme {
+  id: Int
+  user: User
+
+  image: Image
+  type: String
+  count_use: Int
+  title: String
+}
+
+extend type Query {
+  """
+  表情包列表
+  """
+  memes(user_id: Int, keyword: String): [Meme] @paginate(defaultCount: 10, builder: "App\\Meme@resolveMemes")
+}

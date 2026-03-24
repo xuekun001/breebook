@@ -1,0 +1,40 @@
+extend type Mutation @guard {
+    """
+    创建文章(带视频，暂时没用，将用)
+    """
+    createPost(body: String!, image_urls: [String!], video_id: Int, category_ids: [Int!]): Article!
+        @field(resolver: "App\\Article@resolveCreatePost")
+
+    """
+    创建文章(暂时没用，将用)
+    """
+    createContent(
+        body: String!
+        image_urls: [String!]
+        video_id: Int
+        qcvod_fileid: String
+        category_ids: [Int!]
+        images: [String!]
+        type: ContenType!
+        issueInput: IssueInfo
+    ): Article! @field(resolver: "App\\Article@resolveCreatePost")
+
+    restoreArticle(id: Int!): Article @field(resolver: "App\\Article@restoreArticle")
+
+    """
+    删除文章
+    """
+    deleteArticle(id: Int!): Article @delete
+}
+
+enum ContenType {
+    POST @enum(value: "post")
+    """
+    废弃(已废弃，请使用CreateIssue)
+    """
+    ISSUE @enum(value: "issue")
+}
+
+input IssueInfo {
+    gold: Int
+}

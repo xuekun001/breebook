@@ -1,0 +1,6 @@
+extend type Mutation {
+    """
+    答题版签到
+    """
+    createSignIn: SignIn @field(resolver: "App\\SignIn@resolveDatiCheckIn")
+}

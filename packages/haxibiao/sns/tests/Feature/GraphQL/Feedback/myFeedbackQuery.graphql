@@ -1,0 +1,29 @@
+# 反馈详情查询
+query feedbackQuery($id: Int!) {
+  feedback(id: $id) {
+    id
+    user {
+      id
+      name
+      avatar
+      gender
+    }
+    images {
+      id
+      width
+      height
+      url
+      thumbnail
+    }
+    content
+    contact
+    status_msg
+    created_at
+    hot
+    comments {
+      id
+      body
+    }
+    count_comment
+  }
+}
